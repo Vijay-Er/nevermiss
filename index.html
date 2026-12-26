@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeverMiss: know every bill before it hits</title>
+<meta name="description" content="Track subscriptions, bills, EMIs and free trials on Android, and get reminded before the money leaves. Everything stays on your phone.">
+<meta property="og:title" content="NeverMiss: know every bill before it hits">
+<meta property="og:description" content="Subscriptions, bills, EMIs and free trials in one calm place. Free during launch.">
+<meta property="og:image" content="https://vijay-er.github.io/nevermiss/img/share.png">
+<meta property="og:url" content="https://vijay-er.github.io/nevermiss/">
+<meta name="theme-color" content="#050813">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Google Sans"; src: url("fonts/gs-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Google Sans"; src: url("fonts/gs-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+  :root {
+    color-scheme: dark;
+    --bg: #050813; --panel: #0d1324; --line: #1e2842; --ink: #f4f6fb; --muted: #a9b3c9;
+    --cta: #1457d9; --cta-hover: #1d66f0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.6 "Google Sans", system-ui, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { padding-block: 24px; }
+  .wrap { padding-inline: 20px; }
+  header img { height: 40px; width: auto; display: block; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(40px, 6vw, 68px); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.01em; }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding-block: 32px 72px; }
+  .hero p.lead { font-size: 20px; color: var(--muted); margin: 20px 0 28px; max-width: 34em; }
+  .hero video { width: min(100%, 330px); aspect-ratio: 9 / 16; border-radius: 28px; border: 1px solid var(--line); display: block; margin: 0 auto; background: #050813; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 28px; background: var(--cta); color: #fff; font-weight: 700; text-decoration: none; }
+  .btn:hover { background: var(--cta-hover); }
+  a { color: #8ab8ff; }
+  a:focus-visible, .shots:focus-visible, summary:focus-visible { outline: 3px solid #8ab8ff; outline-offset: 3px; border-radius: 8px; }
+  .btn:focus-visible { border-radius: 28px; }
+  .meta { font-size: 15px; margin-top: 14px; }
+  .offer { margin-top: 24px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); max-width: 34em; }
+  section { padding-block: 56px; }
+  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding: 28px max(20px, calc((100vw - 1080px) / 2)) 20px; }
+  .shots { scrollbar-width: thin; scrollbar-color: #33415f transparent; }
+  .shots img { height: 520px; width: 292.5px; border-radius: 22px; border: 1px solid var(--line); scroll-snap-align: center; flex: none; }
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 48px; margin-top: 32px; }
+  .features > div { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; }
+  .features img { width: 72px; height: 72px; object-fit: contain; }
+  .features p { color: var(--muted); margin-top: 6px; }
+  ol { margin: 24px 0 0; padding-left: 1.4em; max-width: 44em; }
+  li { margin-bottom: 12px; padding-left: 6px; }
+  details { max-width: 44em; border-top: 1px solid var(--line); padding: 16px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+  details p { color: var(--muted); margin-top: 8px; }
+  code { font: 14px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); margin-top: 40px; font-size: 16px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-bottom: 40px; }
+    .features { grid-template-columns: 1fr; }
+    .btn { width: 100%; }
+    .shots img { height: 460px; width: 258.75px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="wrap"><img src="img/logo.svg" alt="NeverMiss" width="144" height="40"></header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Know every bill before it hits.</h1>
+      <p class="lead">NeverMiss keeps your subscriptions, bills, EMIs and free trials in one calm place, and reminds you before the money leaves your account.</p>
+      <a class="btn" href="https://github.com/Vijay-Er/nevermiss/releases/latest/download/NeverMiss.apk">Download for Android</a>
+      <p class="meta muted">Version 1.0.0 · APK, 65 MB · Android 7.0 or later · <a href="#install">How to install</a></p>
+      <p class="offer"><strong>Launch offer:</strong> every Pro feature is free, and stays free for you if you install now. No ads, no account.</p>
+    </div>
+    <video src="demo.mp4" poster="img/poster.webp" controls muted playsinline preload="none" aria-label="A 22-second silent tour of the NeverMiss app"></video>
+  </div>
+
+  <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+    <img src="img/shot-1.webp" width="720" height="1280" alt="Home screen with the monthly total and the next bill due">
+    <img src="img/shot-2.webp" width="720" height="1280" loading="lazy" alt="Subscriptions found from payment messages">
+    <img src="img/shot-3.webp" width="720" height="1280" loading="lazy" alt="A price-hike alert and a free trial about to end">
+    <img src="img/shot-4.webp" width="720" height="1280" loading="lazy" alt="Monthly calendar with a mark on each payment day">
+    <img src="img/shot-5.webp" width="720" height="1280" loading="lazy" alt="Insights showing spending by category">
+    <img src="img/shot-6.webp" width="720" height="1280" loading="lazy" alt="Choosing the style of the home-screen widget">
+    <img src="img/shot-7.webp" width="720" height="1280" loading="lazy" alt="Past and upcoming payments for one subscription">
+  </div>
+
+  <section class="wrap">
+    <h2>What it watches for you</h2>
+    <div class="features">
+      <div><img src="img/pulse.webp" alt="" width="72" height="72"><div><h3>Finds what you pay for</h3><p>If you allow it, NeverMiss reads bank and UPI payment messages on your phone and lists the subscriptions it finds. You can also add them by hand.</p></div></div>
+      <div><img src="img/tempo.webp" alt="" width="72" height="72"><div><h3>Reminds you in time</h3><p>A reminder before each bill, a countdown before a free trial turns paid, and a balance check before a large auto-debit.</p></div></div>
+      <div><img src="img/dash.webp" alt="" width="72" height="72"><div><h3>Catches price hikes</h3><p>If a charge goes up, you hear about it, with a guide to cancelling if it is no longer worth it.</p></div></div>
+      <div><img src="img/sage.webp" alt="" width="72" height="72"><div><h3>Keeps it to yourself</h3><p>Your messages, amounts and documents are never uploaded. The app only goes online for exchange rates. <a href="privacy.html">Privacy policy</a></p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>How to install</h2>
+    <ol>
+      <li>Open this page on your Android phone and tap <strong>Download for Android</strong>.</li>
+      <li>Open the downloaded file. If Android asks, allow your browser to install apps.</li>
+      <li>Tap <strong>Install</strong>, then open NeverMiss.</li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <h2>Good to know</h2>
+    <div style="margin-top:24px">
+      <details><summary>Why does my phone show a warning?</summary><p>Android warns about any app installed from outside an app store. Google Play Protect can also block apps that read messages or notifications. If it blocks NeverMiss, please don't turn your protection off: wait for the Google Play version, which is on its way.</p></details>
+      <details><summary>Do I have to let it read my messages?</summary><p>No. Say no and add your subscriptions by hand or from a list of popular services. Everything else works the same.</p></details>
+      <details><summary>How do I get updates?</summary><p>Come back to this page and install the new version over the old one. Your data stays.</p></details>
+      <details><summary>How can I check the file is genuine?</summary><p>Its SHA-256 checksum is <code>ea47c015883dbc7e59bd43ccd77768565afb33106077479a82ce8dd07968e9b0</code></p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <a href="privacy.html">Privacy policy</a>
+  <a href="mailto:nevermissapp.help@gmail.com">nevermissapp.help@gmail.com</a>
+  <span class="muted">Works alongside your bank and payment apps; not affiliated with any of them.</span>
+</div></footer>
+</body>
+</html>
